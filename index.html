@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNest – Book Reservation</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-4"> Book Reservation Form</h2>
+
+        <!-- Success Message -->
+        <div id="successMsg" class="alert alert-success d-none"></div>
+
+        <form id="bookingForm">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="fullname" class="form-control">
+                    <small class="text-danger" id="errName"></small>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input type="text" id="email" class="form-control">
+                    <small class="text-danger" id="errEmail"></small>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Phone Number</label>
+                    <input type="text" id="phone" class="form-control">
+                    <small class="text-danger" id="errPhone"></small>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Book Title</label>
+                    <input type="text" id="bookTitle" class="form-control">
+                    <small class="text-danger" id="errBookTitle"></small>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Author Name</label>
+                    <input type="text" id="author" class="form-control">
+                    <small class="text-danger" id="errAuthor"></small>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Pickup Date</label>
+                    <input type="date" id="pickupDate" class="form-control">
+                    <small class="text-danger" id="errDate"></small>
+                </div>
+
+            </div>
+
+            <div class="mt-4 d-flex gap-3">
+                <button type="button" id="submitBtn" class="btn btn-primary px-4">Submit</button>
+                <button type="reset" id="resetBtn" class="btn btn-secondary px-4">Reset</button>
+            </div>
+
+        </form>
+
+        <hr class="my-4">
+
+        <a href="view-reservations.html" class="btn btn-outline-dark">View All Bookings</a>
+
+    </div>
+</div>
+
+<script>
+    document.getElementById("submitBtn").onclick = function () {
+        let fullname = document.getElementById("fullname").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let phone = document.getElementById("phone").value.trim();
+        let bookTitle = document.getElementById("bookTitle").value.trim();
+        let author = document.getElementById("author").value.trim();
+        let pickupDate = document.getElementById("pickupDate").value;
+
+        let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+        let isValid = true;
+
+        document.querySelectorAll(".text-danger").forEach(e => e.innerText = "");
+        document.getElementById("successMsg").classList.add("d-none");
+
+        if (fullname === "") {
+            document.getElementById("errName").innerText = "Enter full name.";
+            isValid = false;
+        }
+
+        if (!email.match(emailPattern)) {
+            document.getElementById("errEmail").innerText = "Enter valid email.";
+            isValid = false;
+        }
+
+        if (phone.length !== 10 || isNaN(phone)) {
+            document.getElementById("errPhone").innerText = "Phone must be 10 digits.";
+            isValid = false;
+        }
+
+        if (bookTitle === "") {
+            document.getElementById("errBookTitle").innerText = "Enter book title.";
+            isValid = false;
+        }
+
+        if (author === "") {
+            document.getElementById("errAuthor").innerText = "Enter author name.";
+            isValid = false;
+        }
+
+        if (pickupDate === "") {
+            document.getElementById("errDate").innerText = "Select pickup date.";
+            isValid = false;
+        }
+
+        if (isValid) {
+            let booking = { fullname, email, phone, bookTitle, author, pickupDate };
+            let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+            bookings.push(booking);
+
+            localStorage.setItem("bookings", JSON.stringify(bookings));
+
+            document.getElementById("successMsg").innerText = "Booking saved successfully!";
+            document.getElementById("successMsg").classList.remove("d-none");
+
+            document.getElementById("bookingForm").reset();
+        }
+    };
+</script>
+
+</body>
+</html>
